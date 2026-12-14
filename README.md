@@ -59,6 +59,26 @@ php artisan serve
 
 Buka <http://127.0.0.1:8000>.
 
+## Memperbarui Aplikasi (setelah `git pull`)
+
+Jalankan dari folder project yang **sama** dengan yang dilayani web server:
+
+```bash
+git pull
+composer install          # jika composer.lock berubah
+php artisan optimize:clear
+php artisan migrate       # jika ada migration baru
+```
+
+Lalu lakukan **hard refresh** di browser (`Ctrl + Shift + R`) sekali.
+
+Catatan:
+
+- `DocumentRoot` Apache/Laragon harus mengarah ke folder `public/` di project ini, bukan root project atau folder clone lain.
+- Jika memakai `php artisan serve`, jalankan dari root project hasil pull.
+- Tautan CSS/JS sudah memakai versi otomatis (`?v=<waktu file>`), jadi setelah pull browser akan mengambil aset terbaru tanpa perlu mengubah nama file.
+- Tampilan baru memakai palet Oat Silk `#E2D8CB`, Mulberry Kiss `#56061D`, Blue Reverie `#507593`, dan Midnight Custard `#022E4A`.
+
 ## Akun Demo
 
 | Role  | Email               | Password   |
