@@ -2,6 +2,8 @@
 
 Migrasi backend toko buku **BukuKu** dari PHP native ke **Laravel 13**. Tampilan Bootstrap 5, aset CSS/JS, alur belanja, dan fitur admin tetap dipertahankan. Aplikasi PHP native yang lama disimpan di folder [`legacy/`](legacy/) sebagai referensi.
 
+> **Penting:** jalankan aplikasi dari **root project Laravel** (`php artisan serve` atau DocumentRoot ke `public/`). Jangan membuka folder `legacy/` — itu aplikasi lama dan tampilannya masih versi lama.
+
 ## Fitur
 
 - Katalog buku dengan pencarian, filter kategori, dan pengurutan harga/judul.
@@ -23,6 +25,28 @@ Migrasi backend toko buku **BukuKu** dari PHP native ke **Laravel 13**. Tampilan
 - Tidak perlu Node.js — Bootstrap dan ikon dimuat dari CDN.
 
 ## Instalasi
+
+### Clone dari GitHub
+
+```bash
+git clone -b develop https://github.com/adam-bassam0/pemweb-toko-buku.git
+cd pemweb-toko-buku
+```
+
+Branch `main` di repo `https://github.com/adam-bassam0/toko-buku.git` juga sudah berisi tampilan terbaru.
+
+### Setup cepat
+
+Setelah database dibuat (lihat di bawah):
+
+```bash
+composer setup
+php artisan serve
+```
+
+Perintah `composer setup` akan menyalin `.env`, meng-install dependency, membuat `APP_KEY`, menjalankan migrasi + seeder, dan membersihkan cache.
+
+### Setup manual
 
 ```bash
 composer install
